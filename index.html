@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD Labib Mushahid - AI & Digital Solutions Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f3f1ff 0%, #eae8fb 45%, #f5f3ff 100%);
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: rgba(255, 255, 255, 0.95);
+            --text-main: #18181b;
+            --text-muted: #52525b;
+            --accent-purple: #6366f1;
+            --accent-blue: #3b82f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 105px;
+        }
+
+        /* ব্যাকগ্রাউন্ড অ্যাম্বিয়েন্ট গ্লো */
+        .ambient-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(95px);
+            z-index: -1;
+            opacity: 0.55;
+            pointer-events: none;
+            animation: floatBlob 14s ease-in-out infinite alternate;
+        }
+        .blob-1 { top: -8%; left: -8%; width: 45vw; height: 45vw; background: #ddd6fe; }
+        .blob-2 { bottom: 5%; right: -8%; width: 40vw; height: 40vw; background: #dbeafe; animation-delay: -6s; }
+        .blob-3 { top: 45%; left: 30%; width: 35vw; height: 35vw; background: #fae8ff; animation-delay: -3s; }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(25px, -25px) scale(1.06); }
+        }
+
+        /* গ্লাস কার্ড স্টাইল */
+        .glass-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1.5px solid var(--card-border);
+            box-shadow: 0 18px 45px -12px rgba(99, 102, 241, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.02);
+        }
+
+        .inner-tile {
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 8px 24px -6px rgba(99, 102, 241, 0.06);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .inner-tile:hover {
+            transform: translateY(-4px);
+            background: #ffffff;
+            box-shadow: 0 16px 32px -8px rgba(99, 102, 241, 0.14);
+        }
+
+        /* সেকশন পেইজ সুইচিং সিস্টেম */
+        .page-section {
+            display: none;
+            opacity: 0;
+        }
+        .page-section.active {
+            display: block;
+            animation: sectionEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes sectionEnter {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* নামের অটোমেশন অ্যানিমেশন */
+        .name-automation {
+            background: linear-gradient(90deg, #18181b 0%, #4f46e5 45%, #7c3aed 70%, #18181b 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: nameShimmer 5s linear infinite, nameReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes nameShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes nameReveal {
+            0% { opacity: 0; transform: translateX(-20px); filter: blur(4px); }
+            100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+        }
+
+        /* রেফারেন্স ইমেজের মতো প্রোফাইল কার্ড ফ্রেম */
+        .hero-arch-frame {
+            border-radius: 36px 36px 36px 120px;
+            background: linear-gradient(155deg, rgba(255,255,255,0.92) 0%, rgba(224, 231, 255, 0.65) 100%);
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.16);
+        }
+
+        /* প্রোফাইল ছবির বাঁদিকের বৃত্তাকার এলিমেন্ট অ্যানিমেশন */
+        @keyframes orbitSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes aiStarPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.18) rotate(12deg); }
+        }
+        .orbit-ring {
+            animation: orbitSpin 8s linear infinite;
+        }
+        .ai-star-icon {
+            animation: aiStarPulse 3s ease-in-out infinite;
+        }
+
+        /* ডান থেকে বামে চলমান প্ল্যাটফর্ম মারকুই */
+        .marquee-wrapper {
+            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+            overflow: hidden;
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            gap: 10px;
+            animation: scrollLeft 32s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+        @keyframes scrollLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ভাসমান রিয়েলিস্টিক পৃথিবী অ্যানিমেশন */
+        @keyframes earthFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes earthShadowPulse {
+            0%, 100% { transform: scale(1); opacity: 0.35; }
+            50% { transform: scale(0.86); opacity: 0.18; }
+        }
+        .floating-earth-wrapper {
+            animation: earthFloat 5s ease-in-out infinite;
+        }
+        .floating-earth-shadow {
+            animation: earthShadowPulse 5s ease-in-out infinite;
+        }
+
+        /* গ্লোবাল লোকেশন পিন নড়াচড়ার অ্যানিমেশন */
+        @keyframes pinBounceWiggle {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            25% { transform: translateY(-4px) rotate(-10deg) scale(1.1); }
+            50% { transform: translateY(0) rotate(0deg) scale(1); }
+            75% { transform: translateY(-3px) rotate(10deg) scale(1.1); }
+        }
+        .animated-location-pin {
+            display: inline-block;
+            animation: pinBounceWiggle 2.2s ease-in-out infinite;
+        }
+
+        /* ২য় সেকশন: প্রশস্ত ইনফিনিটি লুপ স্টাইল */
+        .infinity-stage {
+            position: relative;
+            width: 100%;
+            max-width: 680px;
+            height: 290px;
+            margin: 0 auto;
+        }
+        @media (max-width: 640px) {
+            .infinity-stage {
+                height: 235px;
+            }
+        }
+        .infinity-icon-node {
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            margin-left: -24px;
+            margin-top: -24px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1.5px solid rgba(99, 102, 241, 0.25);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 22px -5px rgba(79, 70, 229, 0.22);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            will-change: transform, left, top;
+        }
+        @media (max-width: 640px) {
+            .infinity-icon-node {
+                width: 42px;
+                height: 42px;
+                margin-left: -21px;
+                margin-top: -21px;
+                border-radius: 13px;
+            }
+        }
+        .infinity-icon-node:hover {
+            transform: scale(1.22) !important;
+            z-index: 40 !important;
+            box-shadow: 0 14px 28px -4px rgba(79, 70, 229, 0.38);
+        }
+
+        /* ৩য় সেকশন: হিউম্যান হ্যান্ড ও রোবটিক AI হ্যান্ড অ্যানিমেশন */
+        @keyframes robotHandReach {
+            0%, 100% { transform: translateX(-28px) translateY(3px) rotate(-1deg); }
+            45%, 60% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+        }
+        @keyframes humanHandReach {
+            0%, 100% { transform: translateX(28px) translateY(3px) rotate(1deg); }
+            45%, 60% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+        }
+        @keyframes aiCoreBlueGlow {
+            0%, 100% {
+                box-shadow: 0 0 25px rgba(56, 189, 248, 0.65), 0 0 55px rgba(37, 99, 235, 0.45), inset 0 0 18px rgba(125, 211, 252, 0.6);
+                transform: scale(0.97);
+            }
+            50% {
+                box-shadow: 0 0 42px rgba(56, 189, 248, 1), 0 0 85px rgba(59, 130, 246, 0.85), inset 0 0 28px rgba(224, 242, 254, 0.95);
+                transform: scale(1.06);
+            }
+        }
+        @keyframes touchSpark {
+            0%, 38%, 68%, 100% { opacity: 0; transform: scale(0.4); }
+            50% { opacity: 1; transform: scale(1.4); }
+        }
+        .robot-hand-anim {
+            animation: robotHandReach 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        .human-hand-anim {
+            animation: humanHandReach 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        .ai-core-glow {
+            animation: aiCoreBlueGlow 4.2s ease-in-out infinite;
+        }
+        .touch-spark-anim {
+            animation: touchSpark 4.2s ease-in-out infinite;
+        }
+
+        /* কন্টাক্ট পেইজ অটোমেশন */
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .contact-anim-1 { animation: floatGentle 3.2s ease-in-out infinite; }
+        .contact-anim-2 { animation: floatGentle 3.6s ease-in-out infinite 0.4s; }
+        .contact-anim-3 { animation: floatGentle 3.4s ease-in-out infinite 0.8s; }
+        .contact-anim-4 { animation: floatGentle 3.8s ease-in-out infinite 1.2s; }
+        .contact-anim-5 { animation: floatGentle 3.5s ease-in-out infinite 1.6s; }
+
+        /* বটম নেভিগেশন (মোবাইল ট্যাব + ডেস্কটপ ফ্লোটিং ডক) */
+        .bottom-nav-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-top: 1px solid rgba(99, 102, 241, 0.14);
+            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.05);
+            padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+        }
+        @media (min-width: 768px) {
+            .bottom-nav-container {
+                bottom: 22px;
+                left: 50%;
+                right: auto;
+                transform: translateX(-50%);
+                width: auto;
+                border-radius: 9999px;
+                border: 1.5px solid rgba(255, 255, 255, 0.95);
+                box-shadow: 0 20px 45px -10px rgba(79, 70, 229, 0.2);
+                padding: 8px 16px;
+            }
+        }
+        .nav-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 7px 14px;
+            border-radius: 16px;
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+            border: none;
+            background: transparent;
+        }
+        @media (min-width: 768px) {
+            .nav-tab {
+                flex-direction: row;
+                gap: 8px;
+                padding: 10px 20px;
+                border-radius: 9999px;
+                font-size: 13.5px;
+            }
+        }
+        .nav-tab:hover {
+            color: #4f46e5;
+            background: rgba(99, 102, 241, 0.08);
+        }
+        .nav-tab.active {
+            background: #18181b;
+            color: #ffffff;
+            box-shadow: 0 8px 20px -4px rgba(24, 24, 27, 0.35);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ব্যাকগ্রাউন্ড গ্লো -->
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+
+    <!-- মূল কন্টেইনার -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-7">
+
+        <!-- =========================================================
+             পেইজ ১: হোমপেজ (Home)
+        ========================================================= -->
+        <section id="page-home" class="page-section active space-y-6">
+            
+            <!-- হিরো কার্ড: বাঁদিকে নাম, পরিচয় ও চলমান AI প্ল্যাটফর্ম + ডানদিকে ছবি -->
+            <div class="glass-panel rounded-[34px] p-5 sm:p-8 lg:p-10 relative overflow-hidden">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-center">
+                    
+                    <!-- বাঁদিকের অংশ -->
+                    <div class="md:col-span-7 space-y-4 text-left order-2 md:order-1">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50/90 border border-indigo-100 text-indigo-600 text-xs font-bold tracking-wider uppercase">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            HELLO, I'M AVAILABLE FOR WORK
+                        </div>
+
+                        <div>
+                            <h1 id="animated-hero-name" class="name-automation text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight leading-tight">
+                                MD Labib Mushahid
+                            </h1>
+                            <p class="text-lg sm:text-xl lg:text-2xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-blue-600 bg-clip-text text-transparent mt-1">
+                                AI Automation & Web Specialist
+                            </p>
+                        </div>
+
+                        <p class="text-zinc-600 text-sm sm:text-base leading-relaxed max-w-xl">
+                            আমি আধুনিক ওয়েব ডিজাইন, স্মার্ট AI অটোমেশন ওয়ার্কফ্লো এবং ডিজিটাল ব্র্যান্ড বিল্ডিং নিয়ে কাজ করি। জটিল ব্যবসায়িক প্রক্রিয়াকে সহজ ও স্বয়ংক্রিয় করাই আমার মূল লক্ষ্য।
+                        </p>
+
+                        <!-- সংক্ষিপ্ত হাইলাইট ব্যাজ -->
+                        <div class="grid grid-cols-3 gap-3 pt-1 max-w-lg">
+                            <div class="bg-white/80 border border-indigo-100/80 rounded-2xl p-2.5 sm:p-3 text-center shadow-sm">
+                                <div class="text-lg sm:text-xl font-extrabold text-indigo-600">৩+ বছর</div>
+                                <div class="text-[11px] sm:text-xs font-medium text-zinc-500">কাজের অভিজ্ঞতা</div>
+                            </div>
+                            <div class="bg-white/80 border border-purple-100/80 rounded-2xl p-2.5 sm:p-3 text-center shadow-sm">
+                                <div class="text-lg sm:text-xl font-extrabold text-purple-600">৫০+</div>
+                                <div class="text-[11px] sm:text-xs font-medium text-zinc-500">সম্পন্ন প্রজেক্ট</div>
+                            </div>
+                            <div class="bg-white/80 border border-emerald-100/80 rounded-2xl p-2.5 sm:p-3 text-center shadow-sm">
+                                <div class="text-lg sm:text-xl font-extrabold text-emerald-600">২০+ AI</div>
+                                <div class="text-[11px] sm:text-xs font-medium text-zinc-500">টুলস ও অটোমেশন</div>
+                            </div>
+                        </div>
+
+                        <!-- চলমান প্ল্যাটফর্ম ও AI টুলস (ডানদিক থেকে বাঁদিকে) -->
+                        <div class="pt-2">
+                            <p class="text-[11px] font-bold uppercase tracking-widest text-zinc-400 mb-2">
+                                Platforms & AI Tools I Work With
+                            </p>
+                            <div class="marquee-wrapper py-1">
+                                <div id="marquee-track" class="marquee-track">
+                                    <!-- JS দ্বারা স্বয়ংক্রিয়ভাবে আইকন ও নাম যুক্ত হবে -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ডানদিকের অংশ: আপনার GitHub-এ আপলোড করা profile.jpg ছবি -->
+                    <div class="md:col-span-5 flex justify-center md:justify-end order-1 md:order-2">
+                        <div class="relative w-64 sm:w-72 lg:w-[320px]">
+                            <!-- আর্চ ফ্রেম -->
+                            <div class="hero-arch-frame p-2.5 relative overflow-hidden">
+                                <img src="profile.jpg" 
+                                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80';" 
+                                     alt="MD Labib Mushahid" 
+                                     class="w-full h-72 sm:h-80 lg:h-[360px] object-cover object-top rounded-[28px] rounded-bl-[105px]">
+                            </div>
+
+                            <!-- টপ-রাইট ব্যাজ -->
+                            <div class="absolute -top-2 -right-2 bg-white/95 backdrop-blur-md border border-white shadow-lg rounded-2xl px-3.5 py-2 text-center">
+                                <span class="block text-base font-extrabold text-zinc-900 leading-none">AI + Web</span>
+                                <span class="text-[10px] font-semibold text-indigo-600">Specialist</span>
+                            </div>
+
+                            <!-- বটম-লেফট ছোট গোল বৃত্তাকার এলিমেন্ট -->
+                            <div class="absolute bottom-12 -left-3 w-12 h-12 rounded-full bg-gradient-to-tr from-indigo-600 via-purple-500 to-cyan-400 p-[2px] shadow-lg shadow-indigo-500/30 flex items-center justify-center">
+                                <div class="w-full h-full rounded-full bg-white/95 backdrop-blur-md flex items-center justify-center relative overflow-hidden">
+                                    <span class="orbit-ring absolute inset-1 rounded-full border border-dashed border-indigo-400/70"></span>
+                                    <svg class="ai-star-icon w-6 h-6 text-indigo-600 relative z-10" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+                                        <circle cx="18.5" cy="5.5" r="1.5" fill="#06b6d4" />
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- বটম-রাইট মিনি স্ট্যাট কার্ড -->
+                            <div class="absolute -bottom-3 right-2 bg-white/95 backdrop-blur-md border border-white shadow-lg rounded-2xl px-3.5 py-2 flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] text-zinc-400 font-semibold leading-none">Automation</span>
+                                    <span class="text-xs font-extrabold text-zinc-800">100% Smart</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- আমার সম্পর্কে ও মূল দক্ষতা সারসংক্ষেপ -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 glass-panel rounded-[30px] p-6 sm:p-7 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-bold uppercase tracking-wider mb-3">
+                            <i class="fa-solid fa-user-astronaut"></i> আমার সম্পর্কে (About Me)
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-zinc-900 leading-snug">
+                            প্রযুক্তি ও সৃজনশীলতার সমন্বয়ে আধুনিক ডিজিটাল সমাধান
+                        </h3>
+                        <p class="text-zinc-600 text-sm leading-relaxed mt-3">
+                            আমি <strong>MD Labib Mushahid</strong>। বর্তমান যুগের সেরা আর্টিফিশিয়াল ইন্টেলিজেন্স (AI) এবং ওয়েব ডেভেলপমেন্ট টুলস ব্যবহার করে ব্যক্তি ও প্রতিষ্ঠানের জন্য হাই-কনভার্টিং ওয়েবসাইট, অটোমেটেড ওয়ার্কফ্লো এবং প্রফেশনাল ডিজিটাল প্রেজেন্স তৈরি করি।
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-zinc-200/70 flex items-center justify-between text-xs font-semibold text-zinc-600">
+                        <span><i class="fa-solid fa-location-dot text-rose-500 mr-1"></i> বাংলাদেশ (Remote Worldwide)</span>
+                        <button onclick="switchPage('contact')" class="text-indigo-600 hover:underline font-bold">যোগাযোগ করুন →</button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 glass-panel rounded-[30px] p-6 sm:p-7">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">WHAT I DO</span>
+                            <h3 class="text-xl font-extrabold text-zinc-900">আমার প্রধান সেবাসমূহ</h3>
+                        </div>
+                        <button onclick="switchPage('works')" class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-zinc-900 text-white hover:bg-indigo-600 transition">
+                            সব কাজ দেখুন
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div class="inner-tile rounded-2xl p-4">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2.5 text-lg">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <h4 class="font-bold text-zinc-900 text-sm sm:text-base">AI ওয়ার্কফ্লো অটোমেশন</h4>
+                            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">n8n, Apps Script এবং ChatGPT/Gemini API দিয়ে দৈনন্দিন কাজ সম্পূর্ণ স্বয়ংক্রিয় করা।</p>
+                        </div>
+                        <div class="inner-tile rounded-2xl p-4">
+                            <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center mb-2.5 text-lg">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <h4 class="font-bold text-zinc-900 text-sm sm:text-base">মডার্ন ওয়েব ডিজাইন</h4>
+                            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">রেসপন্সিভ, দ্রুতগতির এবং নান্দনিক পোর্টফোলিও ও বিজনেস ওয়েবসাইট ডেভেলপমেন্ট।</p>
+                        </div>
+                        <div class="inner-tile rounded-2xl p-4">
+                            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-2.5 text-lg">
+                                <i class="fa-solid fa-video"></i>
+                            </div>
+                            <h4 class="font-bold text-zinc-900 text-sm sm:text-base">AI ভিডিও ও ভয়েস স্টুডিও</h4>
+                            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">Google Flow, ElevenLabs ও প্রফেশনাল এডিটিংয়ের মাধ্যমে আকর্ষণীয় ডিজিটাল কন্টেন্ট।</p>
+                        </div>
+                        <div class="inner-tile rounded-2xl p-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2.5 text-lg">
+                                <i class="fa-brands fa-facebook"></i>
+                            </div>
+                            <h4 class="font-bold text-zinc-900 text-sm sm:text-base">সোশ্যাল ব্র্যান্ড ও গ্রোথ</h4>
+                            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">ফেসবুক পেজ সেটআপ, কন্টেন্ট স্ট্র্যাটেজি এবং অটোমেটেড অডিয়েন্স এনগেজমেন্ট।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- হোমপেজের নিচে: বর্ডারবিহীন রিয়েলিস্টিক ভাসমান পৃথিবী ও বাংলাদেশের নিখুঁত মানচিত্র -->
+            <div class="pt-3 pb-4 text-center flex flex-col items-center justify-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-indigo-100 shadow-sm text-indigo-600 text-xs font-bold mb-2">
+                    <i class="fa-solid fa-location-dot text-rose-500 animated-location-pin"></i>
+                    <span>গ্লোবাল লোকেশন ও নেটওয়ার্ক</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-900 mb-3">
+                    বাংলাদেশ থেকে বিশ্বজুড়ে ডিজিটাল সেবা
+                </h2>
+
+                <!-- ভাসমান থ্রিডি পৃথিবী ক্যানভাস -->
+                <div class="relative flex flex-col items-center justify-center my-1">
+                    <div class="floating-earth-wrapper relative flex items-center justify-center">
+                        <canvas id="realistic-earth-canvas" width="290" height="290" class="w-[260px] h-[260px] sm:w-[295px] sm:h-[295px] cursor-grab active:cursor-grabbing"></canvas>
+                    </div>
+                    <div class="floating-earth-shadow w-44 h-4 bg-indigo-950/25 rounded-full blur-md -mt-2"></div>
+                </div>
+
+                <!-- নিচের স্ট্যাটাস ও রিফ্রেশ বাটন -->
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-900 text-white text-xs font-semibold shadow-md">
+                        <i class="fa-solid fa-location-dot text-rose-400 animated-location-pin"></i>
+                        <span>অবস্থান: বাংলাদেশ (Bangladesh)</span>
+                    </div>
+                    <button onclick="spinEarthToBangladesh()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-indigo-50 text-indigo-600 border border-indigo-100 text-xs font-bold shadow-sm transition">
+                        <i class="fa-solid fa-rotate-right"></i> রিফ্রেশ করুন
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =========================================================
+             পেইজ ২: কাজসমূহ (Works & Infinity AI Loop)
+        ========================================================= -->
+        <section id="page-works" class="page-section space-y-6">
+            
+            <!-- প্রশস্ত ইনফিনিটি লুপ কার্ড -->
+            <div class="glass-panel rounded-[34px] p-5 sm:p-8 text-center overflow-hidden">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-50 border border-purple-100 text-purple-600 text-xs font-bold mb-2">
+                    <i class="fa-solid fa-infinity"></i> AI ECOSYSTEM & AUTOMATION
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900">আমার ব্যবহৃত সকল AI ও টেক টুলস</h2>
+                <p class="text-zinc-500 text-xs sm:text-sm max-w-lg mx-auto mt-1.5">
+                    ইনফিনিটি (∞) অটোমেশন লুপে আমার প্রতিদিনের কাজের সকল এআই অ্যাপস ও প্ল্যাটফর্ম অবিরাম আবর্তিত হচ্ছে
+                </p>
+
+                <!-- ইনফিনিটি লুপ স্টেজ -->
+                <div class="infinity-stage mt-4" id="infinity-stage">
+                    <svg class="w-full h-full" viewBox="0 0 680 290" fill="none" preserveAspectRatio="xMidYMid meet">
+                        <defs>
+                            <linearGradient id="infStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#6366f1" stop-opacity="0.25"/>
+                                <stop offset="50%" stop-color="#a855f7" stop-opacity="0.7"/>
+                                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.25"/>
+                            </linearGradient>
+                        </defs>
+                        <path id="infinity-svg-path" 
+                              d="M 340,145 C 425,45 585,45 585,145 C 585,245 425,245 340,145 C 255,45 95,45 95,145 C 95,245 255,245 340,145 Z" 
+                              stroke="url(#infStrokeGrad)" 
+                              stroke-width="4" 
+                              stroke-dasharray="10 8"
+                              fill="none"/>
+                    </svg>
+                    <div id="infinity-icons-layer" class="absolute inset-0"></div>
+                </div>
+            </div>
+
+            <!-- অফিশিয়াল প্ল্যাটফর্ম লিংক -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <a href="https://facebook.com" target="_blank" class="inner-tile rounded-[28px] p-6 flex items-center justify-between group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-blue-50 text-[#1877F2] flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                            <i class="fa-brands fa-facebook"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Official Page</span>
+                            <h3 class="text-lg font-extrabold text-zinc-900">আমার ফেসবুক পেজ</h3>
+                            <p class="text-xs text-zinc-500 mt-0.5">নিয়মিত AI আপডেট, টিপস ও প্রজেক্ট শোকেস দেখুন</p>
+                        </div>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-zinc-100 group-hover:bg-[#1877F2] group-hover:text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                    </div>
+                </a>
+
+                <a href="https://github.com/helpinghandkorg4-oss" target="_blank" class="inner-tile rounded-[28px] p-6 flex items-center justify-between group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Live Portfolio & Web</span>
+                            <h3 class="text-lg font-extrabold text-zinc-900">আমার অফিশিয়াল ওয়েবসাইট</h3>
+                            <p class="text-xs text-zinc-500 mt-0.5">ওয়েব অ্যাপ্লিকেশন ও অটোমেশন পোর্টফোলিও ভিজিট করুন</p>
+                        </div>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-zinc-100 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                    </div>
+                </a>
+            </div>
+
+            <!-- নির্বাচিত প্রজেক্টসমূহ -->
+            <div class="glass-panel rounded-[32px] p-6 sm:p-8 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">FEATURED PROJECTS</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-zinc-900">নির্বাচিত প্রজেক্ট ও অটোমেশন সলিউশন</h3>
+                    </div>
+                    <span class="text-xs font-semibold text-zinc-500 bg-white/80 px-3.5 py-1.5 rounded-full border border-zinc-200/70">
+                        মোট ৬টি হাইলাইটেড প্রজেক্ট
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="inner-tile rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600">n8n & OpenAI</span>
+                                <i class="fa-solid fa-robot text-indigo-500"></i>
+                            </div>
+                            <h4 class="font-bold text-zinc-900 text-base">AI কাস্টমার সাপোর্ট এজেন্ট</h4>
+                            <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed">ফেসবুক পেজ ও হোয়াটসঅ্যাপ মেসেজের স্বয়ংক্রিয় স্মার্ট রিপ্লাই এবং লিড কালেকশন বট।</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-[11px] font-semibold text-zinc-400">
+                            <span>Automation Workflow</span>
+                            <span class="text-emerald-600">● Live</span>
+                        </div>
+                    </div>
+
+                    <div class="inner-tile rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-purple-50 text-purple-600">Web & UI/UX</span>
+                                <i class="fa-solid fa-laptop-code text-purple-500"></i>
+                            </div>
+                            <h4 class="font-bold text-zinc-900 text-base">মডার্ন পোর্টফোলিও ও এজেন্সি সাইট</h4>
+                            <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed">গ্লাসমরফিজম ও ইন্টার‍্যাক্টিভ অ্যানিমেশন সমৃদ্ধ পূর্ণাঙ্গ রেসপন্সিভ ওয়েব প্ল্যাটফর্ম।</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-[11px] font-semibold text-zinc-400">
+                            <span>Frontend & UX</span>
+                            <span class="text-emerald-600">● Completed</span>
+                        </div>
+                    </div>
+
+                    <div class="inner-tile rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-600">Apps Script & Python</span>
+                                <i class="fa-solid fa-file-invoice text-emerald-500"></i>
+                            </div>
+                            <h4 class="font-bold text-zinc-900 text-base">অটোমেটেড রিপোর্ট ও ডাটা সিস্টেম</h4>
+                            <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed">গুগল শিট স্ক্রিপ্ট ও পাইথন দিয়ে স্বয়ংক্রিয়ভাবে ইনভয়েস তৈরি ও ইমেইল নোটিফিকেশন পাঠানো।</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-[11px] font-semibold text-zinc-400">
+                            <span>Data Automation</span>
+                            <span class="text-emerald-600">● Active</span>
+                        </div>
+                    </div>
+
+                    <div class="inner-tile rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-600">Video & ElevenLabs</span>
+                                <i class="fa-solid fa-clapperboard text-rose-500"></i>
+                            </div>
+                            <h4 class="font-bold text-zinc-900 text-base">AI ভিডিও ও ভয়েস প্রোডাকশন</h4>
+                            <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed">ElevenLabs ভয়েসওভার, Google Flow এবং প্রফেশনাল এডিটিংয়ের সমন্বয়ে কন্টেন্ট তৈরি।</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-[11px] font-semibold text-zinc-400">
+                            <span>Media & AI Voice</span>
+                            <span class="text-emerald-600">● Featured</span>
+                        </div>
+                    </div>
+
+                    <div class="inner-tile rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-50 text-sky-600">Gemini & Claude AI</span>
+                                <i class="fa-solid fa-brain text-sky-500"></i>
+                            </div>
+                            <h4 class="font-bold text-zinc-900 text-base">কাস্টম AI কন্টেন্ট ইঞ্জিন</h4>
+                            <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed">সোশ্যাল মিডিয়া পোস্ট, ব্লগ এবং মার্কেটিং কপি তৈরির জন্য প্রম্পট-ইঞ্জিনিয়ারড সিস্টেম।</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-[11px] font-semibold text-zinc-400">
+                            <span>Prompt Engineering</span>
+                            <span class="text-emerald-600">● Live</span>
+                        </div>
+                    </div>
+
+                    <div class="inner-tile rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-600">E-Commerce & Social</span>
+                                <i class="fa-solid fa-chart-line text-amber-500"></i>
+                            </div>
+                            <h4 class="font-bold text-zinc-900 text-base">ফেসবুক পেজ ব্র্যান্ডিং ও গ্রোথ</h4>
+                            <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed">অর্গানিক রিচ বৃদ্ধি, অটো-মডারেশন এবং ভিজ্যুয়াল আইডেন্টিটি ডিজাইন সলিউশন।</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-[11px] font-semibold text-zinc-400">
+                            <span>Social Growth</span>
+                            <span class="text-emerald-600">● Verified</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =========================================================
+             পেইজ ৩: কাজের ধাপ (Process + Human & AI Hand Animation)
+        ========================================================= -->
+        <section id="page-process" class="page-section space-y-6">
+            
+            <!-- ৩য় সেকশনের শুরুতে: আপনার GitHub-এ থাকা ai-human.jpg ইমেজ ও অ্যানিমেশন -->
+            <div class="relative rounded-[34px] overflow-hidden bg-[#04091a] border border-sky-400/30 shadow-2xl">
+                <img src="ai-human.jpg" 
+                     onerror="this.style.display='none'" 
+                     alt="Human and AI Collaboration" 
+                     class="absolute inset-0 w-full h-full object-cover opacity-55 mix-blend-screen pointer-events-none">
+                
+                <div class="absolute inset-0 bg-gradient-to-b from-[#04091a]/75 via-[#071530]/65 to-[#04091a]/85 pointer-events-none"></div>
+
+                <div class="relative z-10 p-6 sm:p-10 text-center">
+                    <span class="inline-block px-4 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 text-[11px] font-bold tracking-widest uppercase mb-2">
+                        HUMAN CREATIVITY × ARTIFICIAL INTELLIGENCE
+                    </span>
+                    <h2 class="text-xl sm:text-3xl font-extrabold text-white">
+                        মানবিক সৃজনশীলতা ও AI প্রযুক্তির মেলবন্ধন
+                    </h2>
+
+                    <!-- অ্যানিমেটেড হাত ও মাঝখানে উজ্জ্বল নীল AI কোর -->
+                    <div class="relative h-48 sm:h-56 max-w-2xl mx-auto flex items-center justify-center my-2 select-none">
+                        
+                        <!-- বাঁদিক থেকে আসা রোবটিক AI হাত -->
+                        <div class="robot-hand-anim absolute left-0 sm:left-4 w-[42%] max-w-[230px] flex items-center justify-end z-20">
+                            <svg viewBox="0 0 240 100" class="w-full h-auto drop-shadow-[0_0_16px_rgba(56,189,248,0.65)]">
+                                <defs>
+                                    <linearGradient id="cyberArm" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#0f172a"/>
+                                        <stop offset="50%" stop-color="#38bdf8"/>
+                                        <stop offset="100%" stop-color="#e0f2fe"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="0" y="34" width="75" height="32" rx="10" fill="url(#cyberArm)" stroke="#7dd3fc" stroke-width="1.5"/>
+                                <circle cx="58" cy="50" r="9" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+                                <rect x="75" y="28" width="58" height="42" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                                <line x1="88" y1="42" x2="120" y2="42" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="88" y1="54" x2="115" y2="54" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>
+                                <rect x="132" y="32" width="42" height="14" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                                <circle cx="175" cy="39" r="5" fill="#38bdf8"/>
+                                <rect x="179" y="33" width="48" height="12" rx="6" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.5"/>
+                                <rect x="130" y="49" width="38" height="11" rx="5.5" fill="#334155" stroke="#38bdf8" stroke-width="1"/>
+                                <rect x="126" y="62" width="32" height="10" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+                            </svg>
+                        </div>
+
+                        <!-- মাঝখানের উজ্জ্বল নীল আলো জ্বলা AI আইকন -->
+                        <div class="relative z-30 flex items-center justify-center">
+                            <div class="absolute w-32 h-32 sm:w-36 sm:h-36 rounded-full border-2 border-dashed border-sky-400/70 animate-spin" style="animation-duration: 10s;"></div>
+                            <div class="absolute w-24 h-24 sm:w-28 sm:h-28 rounded-full border border-cyan-300/80 animate-ping" style="animation-duration: 2.8s;"></div>
+                            
+                            <div class="ai-core-glow w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-900 border-2 border-cyan-200 flex items-center justify-center relative">
+                                <span class="text-2xl sm:text-3xl font-black tracking-wider text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.95)]">
+                                    AI
+                                </span>
+                                <div class="touch-spark-anim absolute -left-3 top-1/3 w-4 h-4 rounded-full bg-white blur-[2px]"></div>
+                                <div class="touch-spark-anim absolute -right-3 top-1/3 w-4 h-4 rounded-full bg-amber-200 blur-[2px]"></div>
+                            </div>
+                        </div>
+
+                        <!-- ডানদিক থেকে আসা মানুষের হাত -->
+                        <div class="human-hand-anim absolute right-0 sm:right-4 w-[42%] max-w-[230px] flex items-center justify-start z-20">
+                            <svg viewBox="0 0 240 100" class="w-full h-auto drop-shadow-[0_6px_18px_rgba(0,0,0,0.6)]">
+                                <defs>
+                                    <linearGradient id="skinTone" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#f3c19d"/>
+                                        <stop offset="60%" stop-color="#dfa278"/>
+                                        <stop offset="100%" stop-color="#b87852"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M240,36 L165,33 C145,33 132,35 115,35 L115,66 C135,68 155,66 175,64 L240,64 Z" fill="url(#skinTone)"/>
+                                <rect x="14" y="33" width="108" height="14" rx="7" fill="url(#skinTone)"/>
+                                <rect x="16" y="35" width="12" height="8" rx="4" fill="#fae5d3" opacity="0.85"/>
+                                <rect x="75" y="48" width="52" height="11" rx="5.5" fill="#d49268"/>
+                                <rect x="85" y="60" width="46" height="10" rx="5" fill="#c28056"/>
+                                <rect x="96" y="70" width="38" height="9" rx="4.5" fill="#b06f47"/>
+                            </svg>
+                        </div>
+
+                    </div>
+
+                    <p class="text-sky-200/85 text-xs sm:text-sm max-w-xl mx-auto">
+                        প্রতিটি প্রজেক্টে মানুষের সৃজনশীল চিন্তাভাবনার সাথে আধুনিক AI অটোমেশনের গতি যুক্ত করে সেরা ফলাফল নিশ্চিত করি।
+                    </p>
+                </div>
+            </div>
+
+            <!-- কাজের ৪টি ধাপ -->
+            <div class="glass-panel rounded-[32px] p-6 sm:p-8 space-y-5">
+                <div>
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">MY WORKFLOW</span>
+                    <h3 class="text-2xl font-extrabold text-zinc-900 mt-0.5">আমার কাজের ৪টি সুনির্দিষ্ট ধাপ</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="inner-tile rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </div>
+                            <span class="text-2xl font-black text-indigo-200">০১</span>
+                        </div>
+                        <h4 class="font-bold text-zinc-900 text-base">গবেষণা ও পরিকল্পনা</h4>
+                        <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed">ক্লায়েন্টের চাহিদা গভীরভাবে বিশ্লেষণ করে সঠিক AI টুলস ও ওয়েব আর্কিটেকচার নির্বাচন।</p>
+                    </div>
+
+                    <div class="inner-tile rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-pen-ruler"></i>
+                            </div>
+                            <span class="text-2xl font-black text-purple-200">০২</span>
+                        </div>
+                        <h4 class="font-bold text-zinc-900 text-base">নান্দনিক UI/UX ডিজাইন</h4>
+                        <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed">আধুনিক এবং ইউজার-ফ্রেন্ডলি ইন্টারফেস তৈরি যা মোবাইল ও ডেস্কটপে সমান আকর্ষণীয়।</p>
+                    </div>
+
+                    <div class="inner-tile rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                            <span class="text-2xl font-black text-blue-200">০৩</span>
+                        </div>
+                        <h4 class="font-bold text-zinc-900 text-base">ডেভেলপমেন্ট ও অটোমেশন</h4>
+                        <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed">ক্লিন কোডিং, n8n/Apps Script অটোমেশন এবং AI ইন্টিগ্রেশনের মাধ্যমে সিস্টেম নির্মাণ।</p>
+                    </div>
+
+                    <div class="inner-tile rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-rocket"></i>
+                            </div>
+                            <span class="text-2xl font-black text-emerald-200">০৪</span>
+                        </div>
+                        <h4 class="font-bold text-zinc-900 text-base">টেস্টিং ও লাইভ ডেলিভারি</h4>
+                        <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed">সর্বোচ্চ স্পিড ও নিরাপত্তা নিশ্চিত করে প্রজেক্ট লাইভ করা এবং পরবর্তী সাপোর্ট প্রদান।</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- কেন আমার সাথে কাজ করবেন + প্রযুক্তিগত দক্ষতা বার -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-6 glass-panel rounded-[30px] p-6 sm:p-7 space-y-4">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-600">WHY CHOOSE ME</span>
+                    <h3 class="text-xl font-extrabold text-zinc-900">কেন আমার সমাধানগুলো আলাদা?</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-zinc-900">সময় ও খরচ সাশ্রয়ী AI সলিউশন</h4>
+                                <p class="text-xs text-zinc-500">ম্যানুয়াল কাজের বদলে অটোমেশন ব্যবহার করে আপনার মূল্যবান সময় বাঁচানো হয়।</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-zinc-900">১০০% রেসপন্সিভ ও প্রিমিয়াম ডিজাইন</h4>
+                                <p class="text-xs text-zinc-500">মোবাইল, ট্যাবলেট এবং বড় ডেস্কটপ স্ক্রিনে নিখুঁত ভিজ্যুয়াল অভিজ্ঞতা।</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-zinc-900">দ্রুত কমিউনিকেশন ও সাপোর্ট</h4>
+                                <p class="text-xs text-zinc-500">প্রজেক্ট চলাকালীন নিয়মিত আপডেট এবং ডেলিভারির পরও কারিগরি সহায়তা।</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 glass-panel rounded-[30px] p-6 sm:p-7 space-y-4">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">CORE PROFICIENCY</span>
+                    <h3 class="text-xl font-extrabold text-zinc-900">দক্ষতার হার (Skill Metrics)</h3>
+                    <div class="space-y-3.5 pt-1">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-zinc-700 mb-1">
+                                <span>AI Automation (n8n, ChatGPT, Gemini, Claude)</span>
+                                <span class="text-indigo-600">95%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-zinc-200/80 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-zinc-700 mb-1">
+                                <span>Modern Web Design (HTML, Tailwind, UI/UX)</span>
+                                <span class="text-sky-600">92%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-zinc-200/80 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-sky-500 to-blue-600 rounded-full" style="width: 92%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-zinc-700 mb-1">
+                                <span>Google Apps Script & Python Scripting</span>
+                                <span class="text-emerald-600">88%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-zinc-200/80 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full" style="width: 88%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-zinc-700 mb-1">
+                                <span>AI Video & Voice Synthesis (Google Flow, ElevenLabs)</span>
+                                <span class="text-rose-600">90%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-zinc-200/80 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-rose-500 to-pink-500 rounded-full" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =========================================================
+             পেইজ ৪: যোগাযোগ (Direct Contact + Quick Inquiry)
+        ========================================================= -->
+        <section id="page-contact" class="page-section space-y-6">
+            <div class="glass-panel rounded-[34px] p-6 sm:p-10 text-center">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-600 text-xs font-bold mb-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> DIRECT CONNECT
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900">সরাসরি যোগাযোগ করুন</h2>
+                <p class="text-zinc-500 text-xs sm:text-sm max-w-lg mx-auto mt-1.5">
+                    কোনো কপি করার ঝামেলা ছাড়াই নিচের যেকোনো প্ল্যাটফর্মে ট্যাপ করে সরাসরি কল বা মেসেজ পাঠাতে পারেন
+                </p>
+
+                <!-- ৫টি অ্যানিমেটেড সরাসরি যোগাযোগ কার্ড -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-7 text-left">
+                    
+                    <!-- সরাসরি কল -->
+                    <a href="tel:+8801700000000" class="contact-anim-1 inner-tile rounded-2xl p-5 flex items-center sm:flex-col sm:text-center gap-3.5 group">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl group-hover:bg-emerald-600 group-hover:text-white transition shrink-0">
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-zinc-900 text-sm">সরাসরি কল</h3>
+                            <p class="text-xs text-zinc-500 mt-0.5">+880 1700-000000</p>
+                        </div>
+                    </a>
+
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/8801700000000" target="_blank" class="contact-anim-2 inner-tile rounded-2xl p-5 flex items-center sm:flex-col sm:text-center gap-3.5 group">
+                        <div class="w-12 h-12 rounded-2xl bg-green-50 text-[#25D366] flex items-center justify-center text-2xl group-hover:bg-[#25D366] group-hover:text-white transition shrink-0">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-zinc-900 text-sm">WhatsApp</h3>
+                            <p class="text-xs text-zinc-500 mt-0.5">সরাসরি চ্যাট করুন</p>
+                        </div>
+                    </a>
+
+                    <!-- Gmail -->
+                    <a href="mailto:labib.mushahid@gmail.com" class="contact-anim-3 inner-tile rounded-2xl p-5 flex items-center sm:flex-col sm:text-center gap-3.5 group">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-50 text-[#EA4335] flex items-center justify-center text-xl group-hover:bg-[#EA4335] group-hover:text-white transition shrink-0">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-zinc-900 text-sm">Gmail</h3>
+                            <p class="text-xs text-zinc-500 mt-0.5">ইমেইল পাঠান</p>
+                        </div>
+                    </a>
+
+                    <!-- Facebook অ্যাকাউন্ট -->
+                    <a href="https://facebook.com" target="_blank" class="contact-anim-4 inner-tile rounded-2xl p-5 flex items-center sm:flex-col sm:text-center gap-3.5 group">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-[#1877F2] flex items-center justify-center text-2xl group-hover:bg-[#1877F2] group-hover:text-white transition shrink-0">
+                            <i class="fa-brands fa-facebook"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-zinc-900 text-sm">Facebook আইডি</h3>
+                            <p class="text-xs text-zinc-500 mt-0.5">প্রোফাইল ভিজিট করুন</p>
+                        </div>
+                    </a>
+
+                    <!-- Messenger -->
+                    <a href="https://m.me/" target="_blank" class="contact-anim-5 inner-tile rounded-2xl p-5 flex items-center sm:flex-col sm:text-center gap-3.5 group">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-[#0084FF] flex items-center justify-center text-2xl group-hover:bg-[#0084FF] group-hover:text-white transition shrink-0">
+                            <i class="fa-brands fa-facebook-messenger"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-zinc-900 text-sm">Messenger</h3>
+                            <p class="text-xs text-zinc-500 mt-0.5">ইনবক্সে মেসেজ দিন</p>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- দ্রুত প্রজেক্ট বার্তা ফর্ম ও কাজের সময়সূচি -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 glass-panel rounded-[30px] p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">AVAILABILITY & INFO</span>
+                        <h3 class="text-xl font-extrabold text-zinc-900 mt-1">কাজের সময় ও তথ্য</h3>
+                        <p class="text-xs sm:text-sm text-zinc-600 mt-2 leading-relaxed">
+                            নতুন ওয়েবসাইট, AI অটোমেশন ওয়ার্কফ্লো বা কাস্টম প্রজেক্ট নিয়ে আলোচনার জন্য যেকোনো সময় বার্তা পাঠাতে পারেন। সাধারণত ১ ঘণ্টার মধ্যেই উত্তর দেওয়া হয়।
+                        </p>
+                    </div>
+                    <div class="space-y-3 text-xs sm:text-sm">
+                        <div class="flex items-center gap-3 bg-white/80 p-3 rounded-2xl border border-zinc-100">
+                            <i class="fa-solid fa-clock text-indigo-600 text-base"></i>
+                            <div>
+                                <span class="block font-bold text-zinc-900">সক্রিয় সময়সূচি</span>
+                                <span class="text-zinc-500 text-xs">শনিবার - বৃহস্পতিবার (সকাল ১০টা - রাত ১১টা)</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white/80 p-3 rounded-2xl border border-zinc-100">
+                            <i class="fa-solid fa-location-dot text-rose-500 text-base"></i>
+                            <div>
+                                <span class="block font-bold text-zinc-900">অবস্থান</span>
+                                <span class="text-zinc-500 text-xs">ঢাকা, বাংলাদেশ (Global Remote Support)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 glass-panel rounded-[30px] p-6 sm:p-8">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-600">SEND A MESSAGE</span>
+                    <h3 class="text-xl font-extrabold text-zinc-900 mt-1 mb-4">দ্রুত বার্তা পাঠান</h3>
+                    <form onsubmit="handleQuickMessage(event)" class="space-y-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <input type="text" required placeholder="আপনার নাম" class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-zinc-200/80 text-sm focus:outline-none focus:border-indigo-500">
+                            <input type="text" required placeholder="ফোন নম্বর বা ইমেইল" class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-zinc-200/80 text-sm focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <textarea rows="3" required placeholder="আপনার প্রজেক্ট বা প্রয়োজন সম্পর্কে সংক্ষেপে লিখুন..." class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-zinc-200/80 text-sm focus:outline-none focus:border-indigo-500"></textarea>
+                        <div class="flex items-center justify-between gap-3">
+                            <span id="form-feedback" class="text-xs font-bold text-emerald-600 hidden">
+                                <i class="fa-solid fa-circle-check mr-1"></i> আপনার বার্তাটি সফলভাবে প্রস্তুত হয়েছে!
+                            </span>
+                            <button type="submit" class="ml-auto inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-zinc-900 hover:bg-indigo-600 text-white text-sm font-bold shadow-lg transition">
+                                <span>বার্তা পাঠান</span>
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         বটম নেভিগেশন বার (মোবাইল ট্যাব + ডেস্কটপ ফ্লোটিং ডক)
+    ========================================================= -->
+    <nav class="bottom-nav-container" aria-label="Primary Navigation">
+        <div class="grid grid-cols-4 md:flex items-center justify-around gap-1 md:gap-2">
+            <button class="nav-tab active" data-target="home" onclick="switchPage('home')">
+                <i class="fa-solid fa-house text-base"></i>
+                <span>হোমপেজ</span>
+            </button>
+            <button class="nav-tab" data-target="works" onclick="switchPage('works')">
+                <i class="fa-solid fa-infinity text-base"></i>
+                <span>কাজসমূহ</span>
+            </button>
+            <button class="nav-tab" data-target="process" onclick="switchPage('process')">
+                <i class="fa-solid fa-diagram-project text-base"></i>
+                <span>কাজের ধাপ</span>
+            </button>
+            <button class="nav-tab" data-target="contact" onclick="switchPage('contact')">
+                <i class="fa-solid fa-address-book text-base"></i>
+                <span>যোগাযোগ</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         জাভাস্ক্রিপ্ট: নেভিগেশন, মারকুই, ইনফিনিটি লুপ ও রিয়েলিস্টিক থ্রিডি পৃথিবী
+    ========================================================= -->
+    <script>
+        /* ১. ৪টি সেকশন পেইজ সুইচিং ফাংশন */
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            const targetSection = document.getElementById('page-' + pageId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-target') === pageId) {
+                    btn.classList.add('active');
+                }
+            });
+
+            if (pageId === 'home') {
+                const nameEl = document.getElementById('animated-hero-name');
+                if (nameEl) {
+                    nameEl.style.animation = 'none';
+                    void nameEl.offsetWidth;
+                    nameEl.style.animation = '';
+                }
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* কন্টাক্ট পেইজের কুইক মেসেজ ফিডব্যাক */
+        function handleQuickMessage(e) {
+            e.preventDefault();
+            const fb = document.getElementById('form-feedback');
+            if (fb) {
+                fb.classList.remove('hidden');
+                setTimeout(() => fb.classList.add('hidden'), 4000);
+            }
+            e.target.reset();
+        }
+
+        /* ২. হোমপেজ হিরো সেকশনের চলমান প্ল্যাটফর্ম মারকুই */
+        const marqueePlatforms = [
+            { name: 'Facebook Page', icon: 'fa-brands fa-facebook', color: '#1877F2' },
+            { name: 'Web Design', icon: 'fa-solid fa-code', color: '#4f46e5' },
+            { name: 'Video Editing', icon: 'fa-solid fa-film', color: '#e11d48' },
+            { name: 'GitHub', icon: 'fa-brands fa-github', color: '#18181b' },
+            { name: 'Upwork', icon: 'fa-solid fa-briefcase', color: '#14a800' },
+            { name: 'Claude AI', icon: 'fa-solid fa-brain', color: '#d97706' },
+            { name: 'ChatGPT', icon: 'fa-solid fa-robot', color: '#10a37f' },
+            { name: 'Google Gemini', icon: 'fa-solid fa-wand-magic-sparkles', color: '#4285F4' },
+            { name: 'Google Flow', icon: 'fa-solid fa-video', color: '#9333ea' },
+            { name: 'Apps Script', icon: 'fa-solid fa-file-code', color: '#2563eb' },
+            { name: 'n8n Automation', icon: 'fa-solid fa-diagram-project', color: '#ea4b71' },
+            { name: 'Python', icon: 'fa-brands fa-python', color: '#3776ab' },
+            { name: 'ElevenLabs AI', icon: 'fa-solid fa-wave-square', color: '#0891b2' },
+            { name: 'Midjourney', icon: 'fa-solid fa-palette', color: '#7c3aed' }
+        ];
+
+        function setupMarquee() {
+            const track = document.getElementById('marquee-track');
+            if (!track) return;
+            const items = [...marqueePlatforms, ...marqueePlatforms];
+            track.innerHTML = items.map(item => `
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 border border-white shadow-sm text-xs font-semibold text-zinc-700 shrink-0">
+                    <i class="${item.icon}" style="color: ${item.color};"></i>
+                    <span>${item.name}</span>
+                </div>
+            `).join('');
+        }
+
+        /* ৩. ২য় সেকশন: সমান সাইজের ১৬টি AI অ্যাপস আইকন ইনফিনিটি লুপ */
+        const infinityTools = [
+            { icon: 'fa-brands fa-facebook', color: '#1877F2', title: 'Facebook' },
+            { icon: 'fa-solid fa-globe', color: '#4f46e5', title: 'Web Design' },
+            { icon: 'fa-solid fa-film', color: '#e11d48', title: 'Video Editing' },
+            { icon: 'fa-brands fa-github', color: '#18181b', title: 'GitHub' },
+            { icon: 'fa-solid fa-briefcase', color: '#14a800', title: 'Upwork' },
+            { icon: 'fa-solid fa-brain', color: '#d97706', title: 'Claude AI' },
+            { icon: 'fa-solid fa-robot', color: '#10a37f', title: 'ChatGPT' },
+            { icon: 'fa-solid fa-wand-magic-sparkles', color: '#4285F4', title: 'Google Gemini' },
+            { icon: 'fa-solid fa-video', color: '#9333ea', title: 'Google Flow' },
+            { icon: 'fa-solid fa-code', color: '#2563eb', title: 'Google Apps Script' },
+            { icon: 'fa-solid fa-diagram-project', color: '#ea4b71', title: 'n8n' },
+            { icon: 'fa-brands fa-python', color: '#3776ab', title: 'Python' },
+            { icon: 'fa-solid fa-wave-square', color: '#0891b2', title: 'ElevenLabs' },
+            { icon: 'fa-solid fa-palette', color: '#7c3aed', title: 'Midjourney' },
+            { icon: 'fa-solid fa-microchip', color: '#6366f1', title: 'Perplexity AI' },
+            { icon: 'fa-solid fa-bolt', color: '#f59e0b', title: 'Make / Zapier' }
+        ];
+
+        function initInfinityLoop() {
+            const layer = document.getElementById('infinity-icons-layer');
+            if (!layer) return;
+
+            layer.innerHTML = '';
+            const nodes = infinityTools.map((tool, idx) => {
+                const el = document.createElement('div');
+                el.className = 'infinity-icon-node';
+                el.title = tool.title;
+                el.innerHTML = `<i class="${tool.icon} text-lg sm:text-xl" style="color: ${tool.color};"></i>`;
+                layer.appendChild(el);
+                return { el, offset: idx / infinityTools.length };
+            });
+
+            let progress = 0;
+            function animateInfinity() {
+                progress = (progress + 0.0012) % 1;
+                nodes.forEach(item => {
+                    const u = (progress + item.offset) % 1;
+                    const t = u * Math.PI * 2;
+                    const denom = 1 + Math.sin(t) * Math.sin(t);
+                    const xNorm = Math.cos(t) / denom;
+                    const yNorm = (Math.sin(t) * Math.cos(t)) / denom;
+
+                    const leftPercent = 50 + xNorm * 36;
+                    const topPercent = 50 + yNorm * 68;
+
+                    item.el.style.left = leftPercent + '%';
+                    item.el.style.top = topPercent + '%';
+                    item.el.style.zIndex = Math.round(50 + Math.sin(t) * 15);
+                });
+                requestAnimationFrame(animateInfinity);
+            }
+            animateInfinity();
+        }
+
+        /* ৪. হোমপেজের নিচে: রিয়েলিস্টিক থ্রিডি পৃথিবী ও নিখুঁত বাংলাদেশের মানচিত্র */
+        let earthRot = 0;
+        let targetRot = 0;
+        let isAutoSpinning = true;
+        let isDragging = false;
+        let lastMouseX = 0;
+
+        const bdLat = 23.8;
+        const bdLon = 90.35;
+
+        const bdPolygon = [
+            [88.05, 26.62], [88.55, 26.35], [89.05, 26.15], [89.75, 25.95],
+            [90.55, 25.25], [91.45, 25.15], [92.25, 25.05], [92.15, 24.15],
+            [91.85, 23.65], [92.45, 23.25], [92.55, 21.85], [92.30, 20.85],
+            [91.85, 21.45], [91.65, 22.35], [91.15, 22.85], [90.55, 22.15],
+            [89.85, 21.85], [89.10, 21.75], [88.95, 22.85], [88.75, 23.85],
+            [88.15, 24.65], [88.35, 25.35], [88.05, 26.62]
+        ];
+
+        const indiaSubcontinent = [
+            [68.5, 23.5], [72.0, 21.0], [74.5, 15.0], [77.5, 8.2],
+            [80.2, 13.0], [85.0, 19.5], [88.0, 21.8], [89.0, 21.7],
+            [91.8, 22.2], [92.4, 20.8], [94.5, 16.5], [97.5, 16.5],
+            [99.0, 21.0], [97.0, 27.5], [92.0, 27.0], [88.5, 27.2],
+            [84.0, 28.0], [78.0, 31.5], [74.5, 32.5], [70.5, 28.0], [68.5, 23.5]
+        ];
+
+        const otherContinents = [
+            [[-15, 34], [10, 36], [34, 31], [43, 12], [50, 11], [40, -10], [28, -33], [18, -34], [12, -6], [8, 4], [-16, 14], [-15, 34]],
+            [[-10, 37], [5, 43], [15, 38], [28, 41], [40, 45], [50, 55], [30, 68], [10, 62], [-5, 50], [-10, 37]],
+            [[98, 22], [110, 20], [121, 31], [120, 40], [132, 43], [140, 52], [110, 55], [80, 55], [60, 45], [75, 32], [98, 22]],
+            [[114, -22], [130, -12], [145, -15], [152, -28], [146, -38], [130, -33], [115, -34], [114, -22]],
+            [[-130, 55], [-100, 65], [-70, 52], [-80, 25], [-98, 19], [-115, 30], [-125, 48], [-130, 55]],
+            [[-78, 10], [-60, 5], [-36, -8], [-48, -26], [-65, -52], [-74, -45], [-80, -5], [-78, 10]]
+        ];
+
+        function spinEarthToBangladesh() {
+            targetRot = -bdLon * (Math.PI / 180);
+            earthRot = targetRot - Math.PI * 2.4;
+            isAutoSpinning = true;
+        }
+
+        function initRealisticEarth() {
+            const canvas = document.getElementById('realistic-earth-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const cx = w / 2;
+            const cy = h / 2;
+            const R = 116;
+
+            spinEarthToBangladesh();
+
+            canvas.addEventListener('mousedown', e => {
+                isDragging = true;
+                isAutoSpinning = false;
+                lastMouseX = e.clientX;
+            });
+            window.addEventListener('mousemove', e => {
+                if (!isDragging) return;
+                const dx = e.clientX - lastMouseX;
+                earthRot += dx * 0.012;
+                lastMouseX = e.clientX;
+            });
+            window.addEventListener('mouseup', () => { isDragging = false; });
+
+            canvas.addEventListener('touchstart', e => {
+                isDragging = true;
+                isAutoSpinning = false;
+                lastMouseX = e.touches[0].clientX;
+            }, { passive: true });
+            canvas.addEventListener('touchmove', e => {
+                if (!isDragging) return;
+                const dx = e.touches[0].clientX - lastMouseX;
+                earthRot += dx * 0.012;
+                lastMouseX = e.touches[0].clientX;
+            }, { passive: true });
+            canvas.addEventListener('touchend', () => { isDragging = false; });
+
+            function projectPoint(lonDeg, latDeg, rotRad) {
+                const lon = lonDeg * (Math.PI / 180) + rotRad;
+                const lat = latDeg * (Math.PI / 180);
+                const tilt = 0.24;
+
+                const x0 = Math.cos(lat) * Math.sin(lon);
+                const y0 = Math.sin(lat);
+                const z0 = Math.cos(lat) * Math.cos(lon);
+
+                const y = y0 * Math.cos(tilt) - z0 * Math.sin(tilt);
+                const z = y0 * Math.sin(tilt) + z0 * Math.cos(tilt);
+
+                return {
+                    x: cx + x0 * R,
+                    y: cy - y * R,
+                    z: z
+                };
+            }
+
+            function drawGeoPoly(coords, fillStyle, strokeStyle, lineWidth) {
+                let visibleCount = 0;
+                const pts = coords.map(([lon, lat]) => {
+                    const p = projectPoint(lon, lat, earthRot);
+                    if (p.z > -0.05) visibleCount++;
+                    return p;
+                });
+                if (visibleCount < 2) return;
+
+                ctx.beginPath();
+                pts.forEach((p, i) => {
+                    if (i === 0) ctx.moveTo(p.x, p.y);
+                    else ctx.lineTo(p.x, p.y);
+                });
+                ctx.closePath();
+                if (fillStyle) {
+                    ctx.fillStyle = fillStyle;
+                    ctx.fill();
+                }
+                if (strokeStyle) {
+                    ctx.strokeStyle = strokeStyle;
+                    ctx.lineWidth = lineWidth || 1;
+                    ctx.stroke();
+                }
+            }
+
+            let pulsePhase = 0;
+
+            function renderFrame() {
+                pulsePhase += 0.06;
+
+                if (isAutoSpinning && !isDragging) {
+                    const diff = targetRot - earthRot;
+                    if (Math.abs(diff) > 0.002) {
+                        earthRot += diff * 0.045;
+                    } else {
+                        earthRot = targetRot;
+                        isAutoSpinning = false;
+                    }
+                }
+
+                ctx.clearRect(0, 0, w, h);
+
+                const outerGlow = ctx.createRadialGradient(cx, cy, R * 0.88, cx, cy, R * 1.18);
+                outerGlow.addColorStop(0, 'rgba(56, 189, 248, 0.35)');
+                outerGlow.addColorStop(0.6, 'rgba(99, 102, 241, 0.14)');
+                outerGlow.addColorStop(1, 'rgba(99, 102, 241, 0)');
+                ctx.beginPath();
+                ctx.arc(cx, cy, R * 1.18, 0, Math.PI * 2);
+                ctx.fillStyle = outerGlow;
+                ctx.fill();
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(cx, cy, R, 0, Math.PI * 2);
+                ctx.clip();
+
+                const oceanGrad = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.35, R * 0.1, cx, cy, R * 1.15);
+                oceanGrad.addColorStop(0, '#38bdf8');
+                oceanGrad.addColorStop(0.45, '#0284c7');
+                oceanGrad.addColorStop(0.85, '#1e3a8a');
+                oceanGrad.addColorStop(1, '#0f172a');
+                ctx.fillStyle = oceanGrad;
+                ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
+                ctx.lineWidth = 0.8;
+                for (let lat = -60; lat <= 60; lat += 30) {
+                    ctx.beginPath();
+                    for (let lon = -180; lon <= 180; lon += 10) {
+                        const p = projectPoint(lon, lat, earthRot);
+                        if (p.z > 0) {
+                            if (lon === -180) ctx.moveTo(p.x, p.y);
+                            else ctx.lineTo(p.x, p.y);
+                        }
+                    }
+                    ctx.stroke();
+                }
+
+                otherContinents.forEach(poly => {
+                    drawGeoPoly(poly, 'rgba(52, 211, 153, 0.65)', 'rgba(167, 243, 208, 0.35)', 0.8);
+                });
+
+                drawGeoPoly(indiaSubcontinent, 'rgba(74, 222, 128, 0.72)', 'rgba(187, 247, 208, 0.5)', 1);
+
+                const bdCenter = projectPoint(bdLon, bdLat, earthRot);
+                if (bdCenter.z > 0.15) {
+                    const aura = ctx.createRadialGradient(bdCenter.x, bdCenter.y, 2, bdCenter.x, bdCenter.y, 34);
+                    aura.addColorStop(0, 'rgba(250, 204, 21, 0.75)');
+                    aura.addColorStop(0.5, 'rgba(16, 185, 129, 0.35)');
+                    aura.addColorStop(1, 'rgba(16, 185, 129, 0)');
+                    ctx.fillStyle = aura;
+                    ctx.beginPath();
+                    ctx.arc(bdCenter.x, bdCenter.y, 34, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                drawGeoPoly(bdPolygon, '#10b981', '#fef08a', 2.2);
+
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+                const cloudShift = pulsePhase * 0.12;
+                [
+                    { lon: 65 + cloudShift, lat: 15, rx: 28, ry: 7 },
+                    { lon: 110 - cloudShift, lat: 32, rx: 32, ry: 8 },
+                    { lon: 85 + cloudShift, lat: -8, rx: 36, ry: 7 },
+                    { lon: -20 + cloudShift, lat: 25, rx: 30, ry: 8 }
+                ].forEach(c => {
+                    const cp = projectPoint(c.lon, c.lat, earthRot);
+                    if (cp.z > 0.25) {
+                        ctx.beginPath();
+                        ctx.ellipse(cp.x, cp.y, c.rx * cp.z, c.ry, -0.2, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+
+                const shadowGrad = ctx.createRadialGradient(cx - R * 0.32, cy - R * 0.32, R * 0.55, cx, cy, R);
+                shadowGrad.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
+                shadowGrad.addColorStop(0.65, 'rgba(15, 23, 42, 0)');
+                shadowGrad.addColorStop(1, 'rgba(2, 6, 23, 0.55)');
+                ctx.fillStyle = shadowGrad;
+                ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+                ctx.restore();
+
+                ctx.beginPath();
+                ctx.arc(cx, cy, R, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(186, 230, 253, 0.7)';
+                ctx.lineWidth = 1.8;
+                ctx.stroke();
+
+                if (bdCenter.z > 0.2) {
+                    const waveR = 8 + ((pulsePhase * 4) % 18);
+                    const waveAlpha = Math.max(0, 1 - waveR / 26);
+                    ctx.beginPath();
+                    ctx.arc(bdCenter.x, bdCenter.y, waveR, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(254, 240, 138, ${waveAlpha})`;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    const bounceY = Math.sin(pulsePhase * 1.4) * 3.5;
+                    const px = bdCenter.x;
+                    const py = bdCenter.y - 6 + bounceY;
+
+                    ctx.save();
+                    ctx.fillStyle = '#f43f5e';
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(px, py - 11, 8, Math.PI * 0.85, Math.PI * 2.15);
+                    ctx.lineTo(px, py + 2);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(px, py - 11, 3, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fill();
+                    ctx.restore();
+
+                    ctx.save();
+                    const labelText = 'বাংলাদেশ';
+                    ctx.font = 'bold 11px "Hind Siliguri", sans-serif';
+                    const tw = ctx.measureText(labelText).width;
+                    const boxW = tw + 18;
+                    const boxH = 22;
+                    const bx = px - boxW / 2;
+                    const by = bdCenter.y + 8;
+
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+                    ctx.strokeStyle = 'rgba(254, 240, 138, 0.75)';
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.roundRect(bx, by, boxW, boxH, 11);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#fef08a';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(labelText, px, by + boxH / 2 + 0.5);
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(renderFrame);
+            }
+
+            renderFrame();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setupMarquee();
+            initInfinityLoop();
+            initRealisticEarth();
+        });
+    </script>
+</body>
+</html>
